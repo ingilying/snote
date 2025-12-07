@@ -4,4 +4,17 @@ version = "0.1.0"
 edition = "2024"
 
 [dependencies]
-tokio ={ version = "1", features = ["full"] }
+tokio = { version = "1", features = ["full"] }
+hyper = { version = "1", features = ["full"] }
+http-body-util = "0.1"
+hyper-util = { version = "0.1", features = ["full"] }
+env_logger = "0.11.8"
+log = "0.4.28"
+serde = { version = "1.0", features = ["derive"] }
+toml = "0.9"
+rusqlite = { version = "0.37.0", features = ["bundled"] }
+hmac = "0.12.1"
+sha2 = "0.10.9"
+chrono = "0.4.42"
+serde_json = "1.0.145"
+base64 = "0.22.1"

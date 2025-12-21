@@ -8,6 +8,7 @@ const CONFIG_FILE_PATH: &str = "configures/web.toml";
 pub struct Config {
     pub addr: String,
     pub not_found_page: String,
+    pub jwt_secret: String,
 }
 
 pub static CONFIG: OnceLock<Config> = OnceLock::new();

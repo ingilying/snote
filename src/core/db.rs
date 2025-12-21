@@ -70,3 +70,13 @@ impl Connection {
         Ok(())
     }
 }
+
+// load and initialize the database
+pub fn load() -> Result<Connection, Box<dyn std::error::Error>> {
+    if !std::fs::exists("./data/")? {
+        std::fs::create_dir("./data")?;
+    }
+    let conn = Connection::open("./data/main.db")?;
+    conn.initialize_tables()?;
+    Ok(conn)
+}

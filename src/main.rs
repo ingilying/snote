@@ -1,5 +1,4 @@
 use env_logger::Env;
-use log::info;
 
 pub mod core;
 pub mod http_server;
@@ -13,9 +12,7 @@ async fn main() {
         .format_timestamp_secs()
         .filter_module("hyper", log::LevelFilter::Info)
         .init();
-    let server = http_server::HttpServer::new();
-    info!("HTTP Server initialized.");
-    if let Err(e) = server.start().await {
+    if let Err(e) = http_server::start().await {
         log::error!("Server error: {}", e);
     }
 }

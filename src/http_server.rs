@@ -1,6 +1,6 @@
 use axum::Router;
 use log::info;
-use tower_http::services::{ServeDir, ServeFile};
+use tower_http::{cors::{self, CorsLayer}, services::{ServeDir, ServeFile}};
 
 use crate::http_server::config::CONFIG;
 
@@ -13,10 +13,13 @@ fn build_router() -> Router {
         let conf = CONFIG.get().unwrap();
         conf.not_found_page.clone()
     };
+    let cors = CorsLayer::new()
+        .allow_origin(cors::Any);
     let serve_dir = ServeDir::new("web").not_found_service(ServeFile::new(not_found_page));
     Router::new()
         .nest("/api", handlers::router())
         .fallback_service(serve_dir)
+        .layer(cors)
 }
 
 fn initialize() {

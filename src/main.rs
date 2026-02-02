@@ -1,10 +1,5 @@
 use env_logger::Env;
-
-pub mod core;
-pub mod http_server;
-
-#[cfg(test)]
-pub mod test;
+use snote::http_server;
 
 #[tokio::main]
 async fn main() {
